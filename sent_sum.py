@@ -29,7 +29,7 @@ def sentiment_analyzer(data: chatRequest):
     return chatResponse(body=response.text)
 @app.post('/summarizer', response_model=chatResponse)
 def summarizer(data: chatRequest):
-    response=client.model.generate_content(
+    response=client.models.generate_content(
         model=Model,
         contents= data.body,
         config=types.GenerateContentConfig(
